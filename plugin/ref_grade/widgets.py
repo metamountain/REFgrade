@@ -200,7 +200,7 @@ class RefTile(QWidget):
             act = menu.addAction(text)
             act.setData(key)
             act.setEnabled(key == "replace" or self.path is not None)
-        chosen = menu.exec(e.globalPos())
+        chosen = menu.exec(e.globalPosition().toPoint())
         if chosen:
             self.menu_requested.emit(self.index, chosen.data())
 
